@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Microsoft.EntityFrameworkCore;
+using Restaurants.Domain.Entities;
+using Restaurants.Domain.Repositories;
+using Restaurants.Infrastructure.Persistence;
+
+namespace Restaurants.Infrastructure.Repositories;
+
+internal class RestaurantsRepository(ApplicationDbContext context) : IRestaurantsRepository
+{
+    private readonly ApplicationDbContext _context = context;
+
+    public async Task<IEnumerable<Restaurant>> GetAllAsync()
+    {
+        var restaurants = await _context.Restaurants.ToListAsync();
+        return restaurants;
+    }
+}
