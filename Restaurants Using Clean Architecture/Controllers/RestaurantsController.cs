@@ -17,4 +17,10 @@ public class RestaurantsController(IRestaurantsService restaurantsService) : Con
         var restaurants = await _restaurantsService.GetAllRestaurants();
         return Ok(restaurants);
     }
+    [HttpGet("{id}")]
+    public async Task<IActionResult> Get([FromRoute] int id)
+    {
+        var restaurant = await _restaurantsService.GetById(id);
+        return restaurant == null ? NotFound() : Ok(restaurant);
+    }
 }

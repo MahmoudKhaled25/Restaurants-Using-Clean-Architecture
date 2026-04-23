@@ -18,4 +18,13 @@ internal class RestaurantsService(IRestaurantsRepository restaurantsRepository, 
         var restaurants = await _restaurantsRepository.GetAllAsync();
         return restaurants;
     }
+
+    public async Task<Restaurant?> GetById(int id)
+    {
+        _logger.LogInformation("Getting restaurant by id : {id}.",id);
+        var restaurant = await _restaurantsRepository.GetByIdAsync(id);
+        return restaurant == null ? null : restaurant;
+       
+
+    }
 }

@@ -17,4 +17,10 @@ internal class RestaurantsRepository(ApplicationDbContext context) : IRestaurant
         var restaurants = await _context.Restaurants.ToListAsync();
         return restaurants;
     }
+
+    public async Task<Restaurant?> GetByIdAsync(int id)
+    {
+        var result = await _context.Restaurants.FirstOrDefaultAsync(x => x.Id == id);
+        return result is null ? null : result;
+    }
 }

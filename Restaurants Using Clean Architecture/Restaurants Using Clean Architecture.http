@@ -1,6 +1,0 @@
-@Restaurants_Using_Clean_Architecture_HostAddress = http://localhost:5231
-
-GET {{Restaurants_Using_Clean_Architecture_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
