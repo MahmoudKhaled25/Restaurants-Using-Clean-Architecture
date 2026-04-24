@@ -1,4 +1,6 @@
-﻿using Mapster;
+﻿using FluentValidation;
+using FluentValidation.AspNetCore;
+using Mapster;
 using MapsterMapper;
 using Microsoft.Extensions.DependencyInjection;
 using Restaurants.Application.Restaurants;
@@ -15,7 +17,9 @@ public static class ServiceCollectionExtention
         public static void AddApplication(this IServiceCollection services)
         {
             services.AddScoped<IRestaurantsService, RestaurantsService>();
-                  services.AddMapsterConfig();
+
+                  services.AddMapsterConfig()
+                            .AddFluentValidationConfig();
             
         }
     private static IServiceCollection AddMapsterConfig(this IServiceCollection services)
@@ -25,6 +29,13 @@ public static class ServiceCollectionExtention
         mappingConfig.Scan(Assembly.GetExecutingAssembly());
         services.AddSingleton<IMapper>(new Mapper(mappingConfig));
         return services;
+    }
+    private static IServiceCollection AddFluentValidationConfig(this IServiceCollection services)
+    {
+        services.AddFluentValidationAutoValidation()
+            .AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+        return services;
+
     }
 }
 
