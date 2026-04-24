@@ -15,5 +15,10 @@ public class MappingConfigurations : IRegister
             .Map(dest => dest.City, src => src.Address == null ? null : src.Address.City)
             .Map(dest => dest.Street, src => src.Address == null ? null : src.Address.Street)
             .Map(dest => dest.PostalCode, src => src.Address == null ? null : src.Address.PostalCode);
+
+        config.NewConfig<Restaurant,CreateRestaurantDto>()
+            .Map(dest => dest.City, src => src.Address == null ? null : src.Address.City)
+            .Map(dest => dest.Street, src => src.Address == null ? null : src.Address.Street)
+            .Map(dest => dest.PostalCode, src => src.Address == null ? null : src.Address.PostalCode);
     }
 }

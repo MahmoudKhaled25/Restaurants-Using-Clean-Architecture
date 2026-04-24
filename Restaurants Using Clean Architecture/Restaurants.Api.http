@@ -12,3 +12,25 @@ GET {{Restaurants.Api_HostAddress}}/api/restaurants/1
 GET {{Restaurants.Api_HostAddress}}/api/restaurants
 
 ###
+
+@id=1
+GET {{Restaurants.Api_HostAddress}}/api/restaurants/{{id}}
+
+###
+
+POST {{Restaurants.Api_HostAddress}}/api/restaurants
+Content-Type: application/json
+
+{
+    "Name": "Spicy Delights",
+    "Description": "A culinary experience like no other",
+    "Category": "Fine Dining",
+    "HasDelivary": true,
+    "ContactEmail":"info@SpicyDelights.com",
+    "ContactNumber":"012115588992", 
+    "City": "Metropolis",
+    "Street": "APS St 5",
+    "PostalCode": "WC2K 5HU"
+}
+
+###

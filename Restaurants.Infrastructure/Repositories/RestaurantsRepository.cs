@@ -12,6 +12,8 @@ internal class RestaurantsRepository(ApplicationDbContext context) : IRestaurant
 {
     private readonly ApplicationDbContext _context = context;
 
+ 
+
     public async Task<IEnumerable<Restaurant>> GetAllAsync()
     {
         var restaurants = await _context.Restaurants.ToListAsync();
@@ -22,5 +24,11 @@ internal class RestaurantsRepository(ApplicationDbContext context) : IRestaurant
     {
         var result = await _context.Restaurants.Include(x => x.Dishes).FirstOrDefaultAsync(x => x.Id == id);
         return result is null ? null : result;
+    }
+    public async Task<int> Create(Restaurant restaurant)
+    {
+        _context.Restaurants.Add(restaurant);
+        await _context.SaveChangesAsync();
+        return restaurant.Id;
     }
 }
