@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Restaurants.Application.Exetention;
+namespace Restaurants.Application.Extention;
 
 public static class ServiceCollectionExtention
 {

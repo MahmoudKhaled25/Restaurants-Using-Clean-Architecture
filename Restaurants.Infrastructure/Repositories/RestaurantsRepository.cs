@@ -20,7 +20,7 @@ internal class RestaurantsRepository(ApplicationDbContext context) : IRestaurant
 
     public async Task<Restaurant?> GetByIdAsync(int id)
     {
-        var result = await _context.Restaurants.FirstOrDefaultAsync(x => x.Id == id);
+        var result = await _context.Restaurants.Include(x => x.Dishes).FirstOrDefaultAsync(x => x.Id == id);
         return result is null ? null : result;
     }
 }

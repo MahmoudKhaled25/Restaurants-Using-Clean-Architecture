@@ -1,4 +1,4 @@
-using Restaurants.Application.Exetention;
+using Restaurants.Application.Extention;
 using Restaurants.Infrastructure;
 using Restaurants.Infrastructure.Seeders;
 var builder = WebApplication.CreateBuilder(args);
