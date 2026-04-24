@@ -18,23 +18,6 @@ public class RestaurantDto
     public string? PostalCode { get; set; }
     public List<DishDto> Dishes { get; set; } = [];
 
-    public static RestaurantDto? FromEntity(Restaurant? restaurant)
-    {
-        if (restaurant == null)
-            return null;
-
-        return new RestaurantDto()
-        {
-            Category = restaurant.Category,
-            Description = restaurant.Description,
-            Id = restaurant.Id,
-            HasDelivary = restaurant.HasDelivary,
-            City = restaurant.Address?.City,
-            Street = restaurant.Address?.Street,
-            Name = restaurant.Name,
-            PostalCode = restaurant.Address?.PostalCode,
-            Dishes = restaurant.Dishes.Select(DishDto.FromEntity).ToList()
-        };
-    }
+   
 
 }

@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using Mapster;
+using Microsoft.Extensions.Logging;
 using Restaurants.Application.Restaurants.Dtos;
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.Repositories;
@@ -18,7 +19,7 @@ internal class RestaurantsService(IRestaurantsRepository restaurantsRepository, 
         _logger.LogInformation("Getting all restaurants.");
         var restaurants = await _restaurantsRepository.GetAllAsync();
 
-        var restaurantsDtos = restaurants.Select(RestaurantDto.FromEntity);
+        var restaurantsDtos = restaurants.Adapt<IEnumerable<RestaurantDto>>();
         return restaurantsDtos!;
     }
 
@@ -27,7 +28,7 @@ internal class RestaurantsService(IRestaurantsRepository restaurantsRepository, 
         _logger.LogInformation("Getting restaurant by id : {id}.",id);
         var restaurant = await _restaurantsRepository.GetByIdAsync(id);
 
-        var restaurantDto = RestaurantDto.FromEntity(restaurant);
+        var restaurantDto = restaurant.Adapt<RestaurantDto>();
 
         return restaurantDto == null ? null : restaurantDto;
        

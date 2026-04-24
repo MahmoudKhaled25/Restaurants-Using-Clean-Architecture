@@ -4,19 +4,11 @@ GET {{Restaurants.Api_HostAddress}}/api/restaurants
 
 ###
 
+GET {{Restaurants.Api_HostAddress}}/api/restaurants/1
+
+###
+
+
 GET {{Restaurants.Api_HostAddress}}/api/restaurants
-
-###
-
-GET {{Restaurants.Api_HostAddress}}/api/restaurants/2
-
-###
-
-@id=0
-GET {{Restaurants.Api_HostAddress}}/api/restaurants/{{id}}
-
-###
-
-GET {{Restaurants.Api_HostAddress}}/api/restaurants/2
 
 ###
