@@ -18,9 +18,7 @@ public class GetRestaurantByIdQueryHandler(ILogger<GetRestaurantByIdQueryHandler
     {
         _logger.LogInformation("Getting restaurant by id : {id}.", request.Id);
         var restaurant = await _restaurantsRepository.GetByIdAsync(request.Id);
-
         var restaurantDto = restaurant.Adapt<RestaurantDto>();
-
         return restaurantDto == null ? null : restaurantDto;
     }
 }

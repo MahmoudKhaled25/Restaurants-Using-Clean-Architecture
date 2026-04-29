@@ -17,9 +17,15 @@ public class MappingConfigurations : IRegister
             .Map(dest => dest.Street, src => src.Address == null ? null : src.Address.Street)
             .Map(dest => dest.PostalCode, src => src.Address == null ? null : src.Address.PostalCode);
 
-        config.NewConfig<Restaurant,CreateRestaurantCommand>()
-            .Map(dest => dest.City, src => src.Address == null ? null : src.Address.City)
-            .Map(dest => dest.Street, src => src.Address == null ? null : src.Address.Street)
-            .Map(dest => dest.PostalCode, src => src.Address == null ? null : src.Address.PostalCode);
+        config.NewConfig<CreateRestaurantCommand, Restaurant>()
+             .Map(dest => dest.Address, src =>
+                 src.City == null && src.Street == null && src.PostalCode == null
+                     ? null
+                     : new Address
+                     {
+                         City = src.City,
+                         Street = src.Street,
+                         PostalCode = src.PostalCode
+                     });
     }
 }

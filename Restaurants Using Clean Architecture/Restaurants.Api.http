@@ -22,14 +22,14 @@ POST {{Restaurants.Api_HostAddress}}/api/restaurants
 Content-Type: application/json
 
 {
-    "Name": "Belban",
-    "Description": "Great for sweets",
-    "Category": "Sweets",
+    "Name": "Wahmy",
+    "Description": "Great for burgers",
+    "Category": "fast-food",
     "HasDelivary": true,
-    "ContactEmail":"info@Belban.com",
-    "ContactNumber":"012115888992", 
+    "ContactEmail":"info@Wahmy.com",
+    "ContactNumber":"012119999992", 
     "City": "cairo",
-    "Street": "saad zaglol",
+    "Street": "Evolotion-Street",
     "PostalCode": "kkk-kkk"
 }
 
@@ -67,5 +67,14 @@ GET {{Restaurants.Api_HostAddress}}/api/restaurants
 ###
 
 GET {{Restaurants.Api_HostAddress}}/api/restaurants/{{id}}
+
+###
+
+POST {{Restaurants.Api_HostAddress}}/api/restaurants
+Content-Type: application/json
+
+{
+  //CreateRestaurantCommand
+}
 
 ###
