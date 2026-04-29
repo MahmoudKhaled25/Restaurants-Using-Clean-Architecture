@@ -22,10 +22,10 @@ POST {{Restaurants.Api_HostAddress}}/api/restaurants
 Content-Type: application/json
 
 {
-    "Name": "Wahmy",
-    "Description": "Great for burgers",
-    "Category": "fast-food",
-    "HasDelivary": true,
+    "Name":  "Belban",
+    "Description": "Great for sweets",
+    "Category": "Sweets",
+    "HasDelivery": true,
     "ContactEmail":"info@Wahmy.com",
     "ContactNumber":"012119999992", 
     "City": "cairo",
@@ -76,5 +76,9 @@ Content-Type: application/json
 {
   //CreateRestaurantCommand
 }
+
+###
+
+DELETE {{Restaurants.Api_HostAddress}}/api/restaurants/2002
 
 ###

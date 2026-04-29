@@ -1,0 +1,9 @@
+﻿using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Restaurants.Application.Restaurants.Commands.DeleteRestaurant;
+
+public record DeleteRestaurantCommand(int Id) : IRequest<bool>;
+

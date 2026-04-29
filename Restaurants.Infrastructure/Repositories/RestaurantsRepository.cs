@@ -31,4 +31,10 @@ internal class RestaurantsRepository(ApplicationDbContext context) : IRestaurant
         await _context.SaveChangesAsync();
         return restaurant.Id;
     }
+
+    public async Task Delete(Restaurant restaurant)
+    {
+         _context.Remove(restaurant);
+        await _context.SaveChangesAsync();
+    }
 }
