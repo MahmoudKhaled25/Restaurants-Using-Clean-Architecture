@@ -33,12 +33,5 @@ internal class RestaurantsService(IRestaurantsRepository restaurantsRepository, 
         return restaurantDto == null ? null : restaurantDto;
       
     }
-    public async Task<int> Create(CreateRestaurantDto request)
-    {
-        _logger.LogInformation("Creating a new restaurant.");
-        var restaurant = request.Adapt<Restaurant>();
-        int id = await _restaurantsRepository.Create(restaurant);
-        return id;
-
-    }
+  
 }

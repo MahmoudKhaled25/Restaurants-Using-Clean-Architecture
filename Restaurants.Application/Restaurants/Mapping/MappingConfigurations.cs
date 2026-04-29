@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using Restaurants.Application.Restaurants.Commands.CreateRestaurant;
 using Restaurants.Application.Restaurants.Dtos;
 using Restaurants.Domain.Entities;
 using System;
@@ -16,7 +17,7 @@ public class MappingConfigurations : IRegister
             .Map(dest => dest.Street, src => src.Address == null ? null : src.Address.Street)
             .Map(dest => dest.PostalCode, src => src.Address == null ? null : src.Address.PostalCode);
 
-        config.NewConfig<Restaurant,CreateRestaurantDto>()
+        config.NewConfig<Restaurant,CreateRestaurantCommand>()
             .Map(dest => dest.City, src => src.Address == null ? null : src.Address.City)
             .Map(dest => dest.Street, src => src.Address == null ? null : src.Address.Street)
             .Map(dest => dest.PostalCode, src => src.Address == null ? null : src.Address.PostalCode);

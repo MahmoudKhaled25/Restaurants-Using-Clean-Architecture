@@ -22,15 +22,42 @@ POST {{Restaurants.Api_HostAddress}}/api/restaurants
 Content-Type: application/json
 
 {
-    "Name": "Spicy Delights",
-    "Description": "A culinary experience like no other",
-    "Category": "Fine Dining",
+    "Name": "Belban",
+    "Description": "Great for sweets",
+    "Category": "Sweets",
     "HasDelivary": true,
-    "ContactEmail":"info@SpicyDelights.com",
-    "ContactNumber":"012115588992", 
-    "City": "Metropolis",
-    "Street": "APS St 5",
-    "PostalCode": "WC2K 5HU"
+    "ContactEmail":"info@Belban.com",
+    "ContactNumber":"012115888992", 
+    "City": "cairo",
+    "Street": "saad zaglol",
+    "PostalCode": "kkk-kkk"
+}
+
+###
+
+POST {{Restaurants.Api_HostAddress}}/api/restaurants
+Content-Type: application/json
+
+{
+  //CreateRestaurantCommand
+}
+
+###
+
+POST {{Restaurants.Api_HostAddress}}/api/restaurants
+Content-Type: application/json
+
+{
+  //CreateRestaurantCommand
+}
+
+###
+
+POST {{Restaurants.Api_HostAddress}}/api/restaurants
+Content-Type: application/json
+
+{
+  //CreateRestaurantCommand
 }
 
 ###

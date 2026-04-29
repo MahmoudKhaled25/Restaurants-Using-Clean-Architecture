@@ -16,7 +16,8 @@ public static class ServiceCollectionExtention
 {
         public static void AddApplication(this IServiceCollection services)
         {
-            services.AddScoped<IRestaurantsService, RestaurantsService>();
+        services.AddScoped<IRestaurantsService, RestaurantsService>();
+            services.AddMediatR(x => x.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
                   services.AddMapsterConfig()
                             .AddFluentValidationConfig();
@@ -24,7 +25,6 @@ public static class ServiceCollectionExtention
         }
     private static IServiceCollection AddMapsterConfig(this IServiceCollection services)
     {
-        // add mappster
         var mappingConfig = TypeAdapterConfig.GlobalSettings;
         mappingConfig.Scan(Assembly.GetExecutingAssembly());
         services.AddSingleton<IMapper>(new Mapper(mappingConfig));
