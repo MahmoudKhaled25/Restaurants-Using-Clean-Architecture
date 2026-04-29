@@ -16,7 +16,6 @@ public static class ServiceCollectionExtention
 {
         public static void AddApplication(this IServiceCollection services)
         {
-        services.AddScoped<IRestaurantsService, RestaurantsService>();
             services.AddMediatR(x => x.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
                   services.AddMapsterConfig()
