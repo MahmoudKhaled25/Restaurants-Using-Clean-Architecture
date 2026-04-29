@@ -14,14 +14,6 @@ internal class RestaurantsService(IRestaurantsRepository restaurantsRepository, 
     private readonly IRestaurantsRepository _restaurantsRepository = restaurantsRepository;
     private readonly ILogger<RestaurantsService> _logger = logger;
 
-    public async Task<IEnumerable<RestaurantDto>> GetAllRestaurants()
-    {
-        _logger.LogInformation("Getting all restaurants.");
-        var restaurants = await _restaurantsRepository.GetAllAsync();
-
-        var restaurantsDtos = restaurants.Adapt<IEnumerable<RestaurantDto>>();
-        return restaurantsDtos!;
-    }
 
     public async Task<RestaurantDto?> GetById(int id)
     {

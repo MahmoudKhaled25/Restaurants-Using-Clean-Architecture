@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore.Query.Internal;
 using Restaurants.Application.Restaurants;
 using Restaurants.Application.Restaurants.Commands.CreateRestaurant;
 using Restaurants.Application.Restaurants.Dtos;
+using Restaurants.Application.Restaurants.Queries.GetAllRestaurants;
 
 namespace Restaurants_Using_Clean_Architecture.Controllers;
 
@@ -18,7 +19,7 @@ public class RestaurantsController(IRestaurantsService restaurantsService,IMedia
     [HttpGet("")]
     public async Task<IActionResult> GetAll()
     {
-        var restaurants = await _restaurantsService.GetAllRestaurants();
+        var restaurants = await _mediator.Send(new GetAllRestaurantsQuery());
         return Ok(restaurants);
     }
     [HttpGet("{id}")]

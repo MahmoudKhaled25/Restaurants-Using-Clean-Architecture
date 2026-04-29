@@ -61,3 +61,7 @@ Content-Type: application/json
 }
 
 ###
+
+GET {{Restaurants.Api_HostAddress}}/api/restaurants
+
+###
