@@ -8,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddSwaggerGen();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -16,9 +18,9 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 
 builder.Host.UseSerilog((context, configuration) =>
-configuration.MinimumLevel.Override("Microsoft",LogEventLevel.Warning)  
-.MinimumLevel.Override("Microsoft.EntityFrameworkCore",LogEventLevel.Information)  
-.WriteTo.Console());
+configuration.ReadFrom.Configuration(context.Configuration) 
+
+);
 
 var app = builder.Build();
 
@@ -29,6 +31,8 @@ await seeder.Seed();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    app.UseSwagger();
+    app.UseSwaggerUI();
     app.MapOpenApi();
 }
 
