@@ -16,7 +16,10 @@ internal class RestaurantsRepository(ApplicationDbContext context) : IRestaurant
 
     public async Task<IEnumerable<Restaurant>> GetAllAsync()
     {
-        var restaurants = await _context.Restaurants.ToListAsync();
+        var restaurants = await _context.Restaurants
+                        .Include(r => r.Dishes)
+                        .AsNoTracking()
+                        .ToListAsync();
         return restaurants;
     }
 

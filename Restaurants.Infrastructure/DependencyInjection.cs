@@ -22,6 +22,7 @@ public static class DependencyInjection
             options.UseSqlServer(connectionString)
             .EnableSensitiveDataLogging());
 
+        services.AddScoped<IDishesRepository, DishesRepository>();
         services.AddScoped<IRestaurantSeeder, RestaurantSeeder>();
         services.AddScoped<IRestaurantsRepository, RestaurantsRepository>();
 

@@ -4,7 +4,7 @@ GET {{Restaurants.Api_HostAddress}}/api/restaurants
 
 ###
 
-GET {{Restaurants.Api_HostAddress}}/api/restaurants/10002
+GET {{Restaurants.Api_HostAddress}}/api/restaurants/2004
 
 ###
 
@@ -84,6 +84,39 @@ DELETE {{Restaurants.Api_HostAddress}}/api/restaurants/2002
 ###
 
 GET {{Restaurants.Api_HostAddress}}/api/restaurants
+
+###
+
+GET {{Restaurants.Api_HostAddress}}/api/restaurants
+
+###
+
+GET {{Restaurants.Api_HostAddress}}/api/restaurants
+
+###
+
+GET {{Restaurants.Api_HostAddress}}/api/restaurants
+
+###
+
+POST {{Restaurants.Api_HostAddress}}/api/restaurant/2004/dishes
+Content-Type: application/json
+
+{
+  "name":"Kashtota",
+  "description":"Dubai Chocolate with Konafa Pistachio",
+  "price":120.00,
+  "kiloCalories":450
+}
+
+###
+
+POST {{Restaurants.Api_HostAddress}}/api/restaurant/{restaurantId}/dishes
+Content-Type: application/json
+
+{
+  //CreateDishCommand
+}
 
 ###
 

@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using Restaurants.Application.Dishes.Commands.CreateDish;
 using Restaurants.Application.Dishes.Dtos;
 using Restaurants.Domain.Entities;
 using System;
@@ -12,5 +13,6 @@ public class MappingConfiguration : IRegister
     public void Register(TypeAdapterConfig config)
     {
         config.NewConfig<Dish, DishDto>();
+        config.NewConfig<CreateDishCommand, Dish>();
     }
 }
