@@ -127,3 +127,8 @@ GET {{Restaurants.Api_HostAddress}}/api/restaurants
 GET {{Restaurants.Api_HostAddress}}/api/restaurants
 
 ###
+
+@restaurantId=0
+GET {{Restaurants.Api_HostAddress}}/api/restaurant/2004/dishes
+
+###

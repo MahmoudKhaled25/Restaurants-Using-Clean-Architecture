@@ -1,4 +1,5 @@
-﻿using Restaurants.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using Restaurants.Domain.Entities;
 using Restaurants.Domain.Repositories;
 using Restaurants.Infrastructure.Persistence;
 using System;
@@ -18,4 +19,11 @@ internal class DishesRepository(ApplicationDbContext context) : IDishesRepositor
         return dish.Id; 
         
     }
+
+    public async Task<IEnumerable<Dish>> GetAll(int restaurantId) => 
+        await _context.Dishes.Where(x => x.RestaurantId ==  restaurantId).ToListAsync();
+
+
+
+
 }
