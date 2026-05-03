@@ -18,6 +18,8 @@ builder.Services.AddScoped<ErrorHandlingMiddlewares>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+
+builder.Services.AddAuthentication();
 builder.Services.AddApplication(); 
 builder.Services.AddInfrastructure(builder.Configuration);
 
@@ -49,6 +51,7 @@ app.UseHttpsRedirection();
 
 app.MapIdentityApi<ApplicationUser>();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

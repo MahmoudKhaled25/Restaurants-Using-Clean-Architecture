@@ -7,5 +7,6 @@ namespace Restaurants.Domain.Entities;
 
 public class ApplicationUser : IdentityUser
 {
-
+    public DateOnly? BirthOfDate { get; set; }
+    public string? Nationality { get; set; }
 }

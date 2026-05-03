@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Restaurants.Application.Restaurants.Commands.CreateRestaurant;
 using Restaurants.Application.Restaurants.Commands.DeleteRestaurant;
@@ -9,6 +10,7 @@ namespace Restaurants_Using_Clean_Architecture.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+//[Authorize]
 public class RestaurantsController(IMediator mediator) : ControllerBase
 {
     private readonly IMediator _mediator = mediator;
