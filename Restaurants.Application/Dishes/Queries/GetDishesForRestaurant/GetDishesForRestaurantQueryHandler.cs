@@ -24,7 +24,6 @@ public class GetDishesForRestaurantQueryHandler(ILogger<GetDishesForRestaurantQu
         var dishes = await _dishesRepository.GetAll(request.RestaurantId);
 
         var dishesDto = dishes.Adapt<IEnumerable<DishDto>>();
-
         return dishesDto;
     }
 }

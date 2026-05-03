@@ -132,3 +132,16 @@ GET {{Restaurants.Api_HostAddress}}/api/restaurants
 GET {{Restaurants.Api_HostAddress}}/api/restaurant/2004/dishes
 
 ###
+POST {{Restaurants.Api_HostAddress}}/register
+content-Type : application/json
+{
+  "email":"testuser@test.com",
+  "password":"P@ssword123"
+}
+###
+POST {{Restaurants.Api_HostAddress}}/login
+content-Type : application/json
+{
+  "email":"testuser@test.com",
+  "password":"P@ssword1"
+}

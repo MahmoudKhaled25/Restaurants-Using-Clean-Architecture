@@ -1,4 +1,5 @@
 using Restaurants.Application.Extention;
+using Restaurants.Domain.Entities;
 using Restaurants.Infrastructure;
 using Restaurants.Infrastructure.Seeders;
 using Restaurants_Using_Clean_Architecture.Middlewares;
@@ -45,6 +46,8 @@ if (app.Environment.IsDevelopment())
 app.UseSerilogRequestLogging();
 
 app.UseHttpsRedirection();
+
+app.MapIdentityApi<ApplicationUser>();
 
 app.UseAuthorization();
 
