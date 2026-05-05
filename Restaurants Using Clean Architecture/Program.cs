@@ -49,7 +49,9 @@ app.UseSerilogRequestLogging();
 
 app.UseHttpsRedirection();
 
-app.MapIdentityApi<ApplicationUser>();
+app.MapGroup("api/identity")
+    .WithTags("identity")
+    .MapIdentityApi<ApplicationUser>();
 
 app.UseAuthentication();
 app.UseAuthorization();

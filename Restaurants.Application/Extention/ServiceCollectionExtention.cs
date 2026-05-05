@@ -4,6 +4,7 @@ using Mapster;
 using MapsterMapper;
 using Microsoft.Extensions.DependencyInjection;
 using Restaurants.Application.Restaurants;
+using Restaurants.Application.User;
 using Restaurants.Domain.Repositories;
 using System;
 using System.Collections.Generic;
@@ -20,7 +21,9 @@ public static class ServiceCollectionExtention
 
                   services.AddMapsterConfig()
                             .AddFluentValidationConfig();
-            
+
+        services.AddScoped<IUserContext, UserContext>();
+        services.AddHttpContextAccessor();             
         }
     private static IServiceCollection AddMapsterConfig(this IServiceCollection services)
     {
